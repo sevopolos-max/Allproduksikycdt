@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐋𝐈𝐒𝐓 𝐏𝐑𝐎𝐃𝐔𝐊𝐒 𝐁𝐘 𝐈𝐊𝐘 𝐂𝐃𝐓</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* WATERMARK VIDEO BACKGROUND */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(35%); /* Biar teks tetep kebaca jelas */
+        }
+
+        .overlay-red {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: neon 1.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neon {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff0000, 0 0 20px #ff0000; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff0000, 0 0 40px #ff0000; }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 0, 0, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            background: rgba(15, 0, 0, 0.8);
+            border: 1px solid #ff0000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff0000;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        
+        .product-list li, .benefit-list li, .language-list li {
+            background: rgba(50, 0, 0, 0.4);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff0000;
+            list-style-type: none;
+            transition: 0.3s;
+        }
+        
+        .product-list li:hover {
+            transform: translateX(10px);
+            background: rgba(100, 0, 0, 0.4);
+        }
+        
+        .copy-btn {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff0000;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #ff0000;
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="https://files.catbox.moe/qhwnh8.mp3" type="audio/mp3">
+    </audio>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="https://files.catbox.moe/glbk6i.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-red"></div>
+    
+    <header>
+        <h1 class="logo">𝐋𝐈𝐒𝐓 𝐏𝐑𝐎𝐃𝐔𝐊𝐒 𝐁𝐘 𝐈𝐊𝐘 𝐂𝐃𝐓</h1>
+        <p class="subtitle">𝐌𝐞𝐧𝐲𝐞𝐝𝐢𝐚𝐤𝐚𝐧 𝐉𝐀𝐒𝐀 𝐏𝐑𝐎𝐃𝐔𝐊𝐒 𝐁𝐄𝐑 𝐊𝐔𝐀𝐋𝐈𝐓𝐀𝐒 𝐀𝐃𝐀 𝐇𝐀𝐑𝐆𝐀 𝐀𝐃𝐀 𝐊𝐔𝐀𝐋𝐈𝐓𝐀𝐒 🤩</p>
+        
+        <nav>
+            <button class="nav-btn" onclick="scrollToSection('products')">📦 𝐀𝐋𝐋 𝐏𝐑𝐎𝐃𝐔𝐊𝐒</button>
+            <button class="nav-btn" onclick="scrollToSection('services')">🛠️ 𝐉𝐀𝐒𝐀 𝐁𝐘 𝐈𝐊𝐘</button>
+            <button class="nav-btn" onclick="scrollToSection('benefits')">👾 𝐁𝐄𝐍𝐄𝐅𝐈𝐓</button>
+            <button class="nav-btn" onclick="scrollToSection('hosting')">🚀 𝐊𝐄𝐁𝐔𝐓𝐔𝐇𝐀𝐍 𝐇𝐎𝐒𝐓𝐈𝐍𝐆</button>
+            <button class="nav-btn" onclick="scrollToSection('languages')">💻 𝐋𝐈𝐒𝐓 𝐌𝐘 𝐅𝐀𝐕𝐎𝐑𝐈𝐓𝐄 </button>
+            <button class="nav-btn" onclick="scrollToSection('gg')">🍀 𝐏𝐑𝐎𝐃𝐔𝐊 𝐋𝐀𝐈𝐍𝐍𝐘𝐀</button>
+            
+            <button class="nav-btn" onclick="scrollToSection('payment')">💳 𝐏𝐚𝐲𝐦𝐞𝐧𝐭</button>
+        </nav>
+        
+        <div class="social-buttons">
+            <a href="https://t.me/allinfoabah" class="social-btn" target="_blank"><i class="fab fa-telegram"></i> 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 𝐓𝐞𝐥𝐞𝐠𝐫𝐚𝐦</a>
+            <a href="https://t.me/ABAHGANSETR" class="social-btn" target="_blank"><i class="fab fa-telegram"></i> 𝐔𝐬𝐞𝐫𝐧𝐚𝐦𝐞 𝐓𝐞𝐥𝐞𝐠𝐫𝐚𝐦</a>
+            <a href="https://t.me/Bottlimittk_bot" class="social-btn" target="_blank"><i class="fab fa-telegram"></i> 𝐁𝐨𝐭 𝐋𝐢𝐦𝐢𝐭</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section id="products">
+            <h2>📦 𝐀𝐋𝐋 𝐏𝐑𝐎𝐃𝐔𝐊𝐒 𝐒𝐂 𝐁𝐎𝐓 𝐖𝐀/𝐓𝐄𝐋𝐄 𝐁𝐘 𝐈𝐊𝐘 𝐂𝐃𝐓</h2>
+            <ul class="product-list">
+                <li>🔍 𝐒𝐂𝐑𝐈𝐏𝐓 𝐏𝐈𝐇𝐈𝐒𝐍𝐆 : 𝐏𝐑𝐈𝐂𝐄 𝟓𝐊</li>
+                <li>💳 𝐒𝐂𝐑𝐈𝐏𝐓 𝐌𝐞𝐠𝐚𝐃𝐞𝐚𝐭𝐡 𝐕𝟑 : 𝐏𝐑𝐈𝐂𝐄 𝟑𝟎𝐊</li>
+                <li>😍 𝐒𝐂𝐑𝐈𝐏𝐓 𝐏𝐔𝐒𝐇 𝐂𝐇 𝐖𝐀/𝐓𝐄𝐋𝐄 : 𝐏𝐑𝐈𝐂𝐄 𝟏𝟎𝐊</li>
+                <li>📊 𝐀𝐏𝐊 𝐁𝐔𝐆 𝐌𝐞𝐠𝐚𝐃𝐞𝐚𝐭𝐡 : 𝐏𝐑𝐈𝐂𝐄 𝟑𝟎𝐊</li>
+                <li>🌪️ 𝐎𝐖𝐍𝐄𝐑 𝐀𝐏𝐊 𝐌𝐞𝐠𝐚𝐝𝐞𝐚𝐭𝐡 : 𝐏𝐑𝐈𝐂𝐄 𝟏𝟐𝟎𝐊</li>
+                <li>⚡ 𝐒𝐂𝐑𝐈𝐏𝐓 𝐁𝐔𝐆 𝐌𝐞𝐠𝐚𝐃𝐞𝐚𝐭𝐡 𝐕𝐈𝐀 𝐖𝐀 : 𝐏𝐑𝐈𝐂𝐄 𝟐𝟎𝐊</li>
+            </ul>
+        </section>
+        
+        <section id="services">
+            <h2>🛠️ 𝐀𝐋𝐋 𝐏𝐑𝐎𝐃𝐔𝐊𝐒 𝐉𝐀𝐒𝐀</h2>
+            <ul class="product-list">
+                <li>🌐 𝐉𝐀𝐒𝐀 𝐂𝐑𝐄𝐀𝐓𝐄 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐁𝐄𝐁𝐀𝐒 𝐑𝐄𝐍𝐀𝐌𝐄 : 𝐏𝐑𝐈𝐂𝐄 𝟓𝐊 </li>
+                <li>🐞 𝐉𝐀𝐒𝐀 𝐂𝐑𝐄𝐀𝐓𝐄 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 / 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐁𝐔𝐆 𝐁𝐄𝐁𝐀𝐒 𝐑𝐄𝐍𝐀𝐌𝐄 𝐃𝐄𝐏𝐋𝐎𝐘 : 𝐏𝐑𝐈𝐂𝐄 𝟏𝟎𝐊𝐊</li>
+                <li>🤖 𝐉𝐀𝐒𝐀 𝐏𝐄𝐌𝐁𝐔𝐀𝐓𝐀𝐍 𝐒𝐂𝐑𝐈𝐏𝐓 𝐁𝐎𝐓 𝐖𝐀/𝐓𝐄𝐋𝐄 : 𝐏𝐑𝐈𝐂𝐄 𝟐𝟎𝐊</li>
+                <li>🔓 𝐉𝐀𝐒𝐀 𝐔𝐍𝐁𝐀𝐍/𝐁𝐀𝐍 ; 𝐏𝐑𝐈𝐂𝐄 𝟏𝟎𝐊</li>
+                <li>🕷️ 𝐉𝐀𝐒𝐀 𝐏𝐄𝐌𝐁𝐔𝐀𝐓𝐀𝐍 𝐓𝐎𝐎𝐋𝐒 𝐓𝐄𝐑𝐀𝐌𝐔𝐗 𝐁𝐄𝐁𝐀𝐒 𝐑𝐄𝐐 𝐅𝐈𝐋𝐓𝐔𝐑 𝐁𝐔𝐁 : 𝐏𝐑𝐈𝐂𝐄 𝟑𝟎𝐊</li>
+            </ul>
+        </section>
+        
+        <section id="benefits">
+            <h2>⭐ 𝐎𝐏𝐄𝐍 𝐏𝐓 𝐏𝐑𝐈𝐂𝐄 : 𝟓𝟎𝐊</h2>
+            <h3 style="text-align: center; color: #ff0000; margin-bottom: 15px;">😋 𝐁𝐄𝐍𝐄𝐅𝐈𝐓? 𝐃𝐈 𝐁𝐀𝐖𝐀𝐇👇</h3>
+            <ul class="benefit-list">
+                <li>🎯 𝐆𝐄𝐓 𝐒𝐂𝐑𝐈𝐏𝐓 𝐌𝐄𝐆𝐀𝐃𝐄𝐀𝐓𝐇 𝐅𝐔𝐋𝐋 𝐔𝐏</li>
+                <li>🛠️ 𝐆𝐄𝐓 𝐌𝐔𝐑𝐈𝐃 𝐓𝐎𝐎𝐋𝐒 𝐓𝐄𝐑𝐌𝐔𝐗</li>
+                <li>🌐 𝐆𝐄𝐓 𝐌𝐔𝐑𝐈𝐃 𝐃𝐃𝐎𝐒 𝐖𝐄𝐁</li>
+                <li>🔓 GET 𝐌𝐔𝐑𝐔𝐍𝐁𝐀𝐍 𝐖𝐀/𝐓𝐄𝐋𝐄</li>
+                <li>📊 𝐆𝐄𝐓 𝐌𝐔𝐑𝐃𝐀𝐁𝐈𝐒</li>
+                <li>📱 𝐆𝐄𝐓 𝐌𝐔𝐑𝐍𝐎𝐊𝐎𝐒</li>
+                <li>📝 𝐆𝐄𝐓 𝐓𝐔𝐓𝐎𝐑𝐈𝐀𝐋 𝐑𝐄𝐍𝐀𝐌𝐄 𝐒𝐂 + 𝐑𝐄𝐍𝐀𝐌𝐄 A𝐏K</li>
+                <li>🎸 𝐆𝐄𝐓 𝐌𝐔𝐑𝐁𝐀𝐍 𝐓𝐄𝐋𝐄/𝐖𝐀</li>
+                <li>🤝 𝐆𝐄𝐓 𝐏𝐀𝐑𝐓𝐍𝐄𝐑 𝐅𝐔𝐍𝐂𝐓𝐈𝐎𝐍 𝐆𝐀𝐂𝐎𝐑</li>
+                <li>👨‍💼 𝐆𝐄𝐓 𝐀𝐃𝐌𝐈𝐍 𝐑𝐎𝐎𝐌 𝐏𝐔𝐁𝐋𝐈𝐂</li>
+                <li>👨‍💼 𝐆𝐄𝐓 𝐀𝐃𝐌𝐈𝐍 𝐂𝐇𝐀𝐍𝐍𝐄𝐋</li>
+                <li>📦 𝐆𝐄𝐓 𝐀𝐋𝐋 𝐁𝐀𝐒𝐄 𝐖𝐀/𝐓𝐄𝐋𝐄 𝐊𝐄𝐂𝐄</li>
+                <li>🤺 𝐆𝐄𝐓 𝐓𝐔𝐓𝐎𝐑𝐈𝐀𝐋 𝐏𝐀𝐒𝐀𝐍𝐆 𝐅𝐔𝐍𝐂𝐓𝐈𝐎𝐍</li>
+                <li>😝 𝐆𝐄𝐓 𝐌𝐔𝐑𝐇𝐓𝐌𝐋</li>
+                <li>😌 𝐃𝐋𝐋 𝐌𝐀𝐋𝐄𝐒 𝐘𝐀𝐏𝐈𝐍𝐆</li>
+                <li>⏰ 𝐆𝐄𝐓 𝐃𝐎𝐑𝐎𝐍𝐆𝐀𝐍 24JA𝐌</li>
+                <li>🚀 𝐃𝐈 𝐁𝐀𝐍𝐓𝐔 𝐍𝐀𝐈𝐊 𝐍𝐀𝐌𝐀</li>
+            </ul>
+        </section>
+        
+          <section id="hosting">
+            <h2>🚀 𝐋𝐈𝐒𝐓 𝐊𝐄𝐁𝐔𝐓𝐔𝐇𝐀𝐍 𝐇𝐎𝐒𝐓𝐈𝐍𝐆</h2>
+            <ul class="benefit-list">
+                <li>🚀 𝐏𝐀𝐍𝐄𝐋 𝟏𝐆𝐛-𝐔𝐧𝐥𝐢𝐦𝐢𝐭𝐞𝐝 </li>
+                <li>🚀 𝐎𝐖𝐍 𝐏𝐀𝐍𝐄𝐋 - 𝐏𝐫𝐢𝐜𝐞 𝟏𝟓𝐤</li>
+                <li>🚀 𝐏𝐓 𝐏𝐀𝐍𝐄𝐋 - 𝐏𝐫𝐢𝐜𝐞 𝟏𝟎𝐤</li>
+                <li>🚀 𝐀𝐃𝐌 𝐏𝐀𝐍𝐄𝐋 - 𝐏𝐫𝐢𝐜𝐞 𝟓𝐤</li>
+                <li>🚀 𝐑𝐄𝐒𝐒 𝐏𝐀𝐍𝐄𝐋 - 𝐏𝐫𝐢𝐜𝐞 𝟑𝐤</li>
+            </ul>
+        </section>
+        
+          <section id="gg">
+            <h2>🍀 𝗩𝗣𝗦 𝗗𝗜𝗚𝗜𝗧𝗔𝗟 𝗢𝗖𝗘𝗔𝗡 – 𝐑𝐄𝐆𝐔𝐋𝐄𝐑 </h2>
+            <ul class="benefit-list">
+                <li>🌐 𝟏𝐆𝐁 | 𝟏 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟏𝟎.𝟎𝟎𝟎</li>
+                <li>🌐 𝟐𝐆𝐁 | 𝟏 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟏𝟓.𝟎𝟎𝟎 </li>
+                <li>🌐 𝟐𝐆𝐁 | 𝟐 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟐𝟎.𝟎𝟎𝟎 </li>
+                <li>🌐 𝟒𝐆𝐁 | 𝟐 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟐𝟓.𝟎𝟎𝟎 </li>
+                <li>🌐 𝟖𝐆𝐁 | 𝟐 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟑𝟎.𝟎𝟎𝟎 </li>
+                <li>🌐 𝟖𝐆𝐁 | 𝟒 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟑𝟓.𝟎𝟎𝟎</li>
+                <li>🌐 𝟏𝟔𝐆𝐁 | 𝟒 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟒𝟎.𝟎𝟎𝟎</li>
+                <li>🌐 𝟏𝟔𝐆𝐁 | 𝟖 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟒𝟓.𝟎𝟎𝟎</li>
+                <li>🌐 𝟑𝟐𝐆𝐁 | 𝟖 𝐂𝐨𝐫𝐞 — 𝐑𝐩𝟓𝟎.𝟎𝟎𝟎 </li>
+            </ul>
+        </section>
+       
+        <section id="languages">
+            <h2>💻 𝐋𝐈𝐒𝐓 𝐌𝐘 𝐅𝐀𝐕𝐎𝐑𝐈𝐓𝐄 𝐁𝐀𝐇𝐀𝐒𝐀 : 𝐏𝐑𝐈𝐂𝐄 𝟏𝟎𝐊</h2>
+            <ul class="language-list">
+                <li>🔷 𝐉𝐀𝐕𝐀𝐒𝐂𝐑𝐈𝐏𝐓</li>
+                <li>🐘 𝐏𝐇𝐏</li>
+                <li>🌐 𝐇𝐓𝐌𝐋</li>
+                <li>🐍 𝐏𝐘𝐓𝐇𝐎𝐍</li>
+            </ul>
+        </section>
+        
+        <section id="payment">
+            <h2>💳 𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐈𝐊𝐘 𝐂𝐃𝐓</h2>
+            <div style="text-align: center;">
+                <p>𝐍𝐨𝐦𝐨𝐫 𝐃𝐚𝐧𝐚: <strong>083184333960</strong></p>
+                <button class="copy-btn" onclick="copyValue('083184333960')">Salin Nomor Dana</button>
+                <p style="margin-top: 20px;">𝐍𝐨𝐦𝐨𝐫 𝐆𝐨𝐩𝐚𝐲: <strong>083184333960</strong></p>
+                <button class="copy-btn" onclick="copyValue('083184333960')">Salin Nomor Gopay</button>
+                <p style="margin-top: 20px;">QRIS: TIDAK TERSEDIA</p>
+            </div>
+        </section>
+    </div>
+    
+    <div class="notification" id="notif">Teks berhasil disalin!</div>
+    
+    <footer>
+        <p>© 2025 𝐉𝐀𝐍𝐆𝐀𝐍 𝐋𝐔𝐏𝐀 𝐁𝐔𝐘 𝐊𝐄𝐌𝐄𝐓 😄</p>
+    </footer>
+
+    <script>
+        // PERBAIKAN MUSIK: Musik akan berputar saat user klik pertama kali di mana saja
+        window.addEventListener('click', function() {
+            var audio = document.getElementById("bgm");
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true }); // 'once: true' memastikan script ini cuma jalan sekali saat klik pertama
+
+        function checkScroll() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => {
+                if (sec.getBoundingClientRect().top < window.innerHeight * 0.85) {
+                    sec.classList.add('visible');
+                }
+            });
+        }
+        
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function copyValue(val) {
+            const el = document.createElement('textarea');
+            el.value = val;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const n = document.getElementById('notif');
+            n.style.display = 'block';
+            setTimeout(() => { n.style.display = 'none'; }, 2000);
+        }
+      
+        window.addEventListener('scroll', checkScroll);
+        window.onload = checkScroll;
+    </script>
+</body>
+</html>
